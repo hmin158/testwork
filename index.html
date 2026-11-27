@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Archive</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "맑은 고딕", sans-serif;
+    background: #f5f6fa;
+    color: #252b3b;
+}
+
+/* 상단 메뉴 */
+header {
+    width: 100%;
+    height: 75px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #263b70;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #4169e1;
+}
+
+/* 메인 소개 */
+.main {
+    background: #263b70;
+    color: white;
+    padding: 85px 10%;
+}
+
+.main h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.main p {
+    color: #d5ddef;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.main button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    background: white;
+    color: #263b70;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 전체 콘텐츠 */
+.container {
+    width: 82%;
+    margin: 55px auto;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+/* 공부 분야 카드 */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    flex: 1 1 220px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e8eaf0;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px #00000012;
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.7;
+}
+
+/* 최근 공부 기록 */
+.study-list {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #e8eaf0;
+}
+
+.study-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.study-item:last-child {
+    border-bottom: none;
+}
+
+.study-item span {
+    color: #888;
+    font-size: 13px;
+}
+
+/* 하단 */
+footer {
+    background: #202d4b;
+    color: #bdc7dc;
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 0 5%;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .main {
+        padding: 60px 7%;
+    }
+
+    .main h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 상단 메뉴 -->
+<header>
+    <div class="logo">Study Archive.</div>
+
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#programming">PROGRAMMING</a>
+        <a href="#linux">LINUX</a>
+        <a href="#security">SECURITY</a>
+        <a href="#forensics">FORENSICS</a>
+        <a href="#log">STUDY LOG</a>
+    </nav>
+</header>
+
+<!-- 메인 화면 -->
+<section class="main">
+    <h1>MY STUDY ARCHIVE</h1>
+
+    <p>
+        배운 내용을 기록하고, 정리하고, 성장하는 공간입니다.<br>
+        프로그래밍부터 정보보안과 디지털 포렌식까지<br>
+        나만의 학습 기록을 만들어 갑니다.
+    </p>
+
+    <button onclick="location.href='#category'">
+        공부 시작하기 →
+    </button>
+</section>
+
+<!-- 공부 분야 -->
+<section class="container" id="category">
+
+    <h2 class="section-title">Study Categories</h2>
+
+    <div class="cards">
+
+        <div class="card" id="programming">
+            <div class="icon">💻</div>
+            <h3>Programming</h3>
+            <p>
+                Java, JavaScript, Python 등<br>
+                프로그래밍 언어 학습 내용
+            </p>
+        </div>
+
+        <div class="card" id="linux">
+            <div class="icon">🐧</div>
+            <h3>Linux & Unix</h3>
+            <p>
+                리눅스 명령어, 쉘 스크립트,<br>
+                운영체제 학습 내용
+            </p>
+        </div>
+
+        <div class="card" id="security">
+            <div class="icon">🔐</div>
+            <h3>Information Security</h3>
+            <p>
+                네트워크, 시스템 보안,<br>
+                정보보안 관련 학습 내용
+            </p>
+        </div>
+
+        <div class="card" id="forensics">
+            <div class="icon">🔎</div>
+            <h3>Digital Forensics</h3>
+            <p>
+                Autopsy, FTK Imager,<br>
+                디지털 증거 분석 실습
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 최근 공부 기록 -->
+<section class="container" id="log">
+
+    <h2 class="section-title">Recent Study</h2>
+
+    <div class="study-list">
+
+        <div class="study-item">
+            <strong>JavaScript 기초 및 DOM</strong>
+            <span>Programming</span>
+        </div>
+
+        <div class="study-item">
+            <strong>Linux 명령어 정리</strong>
+            <span>Linux</span>
+        </div>
+
+        <div class="study-item">
+            <strong>Autopsy 파일 분석 실습</strong>
+            <span>Forensics</span>
+        </div>
+
+        <div class="study-item">
+            <strong>네트워크 보안 기초</strong>
+            <span>Security</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- 하단 -->
+<footer>
+    <p>© 2026 Study Archive. My Personal Learning Space.</p>
+</footer>
+
+</body>
+</html>
